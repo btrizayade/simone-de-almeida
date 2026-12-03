@@ -1,0 +1,27 @@
+:root {
+  /* Colors */
+  --color-background: #f9f7f3;
+  --color-surface: #FDFCF9;
+  --color-text: #292923;
+  --color-muted: #77766F;
+  --color-accent: #3c5d2c;
+  --color-border: #DCD7CB;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+
+  /* Layout */
+  --container-width: 1200px;
+  --page-padding: 6%;
+
+  /* Spacing */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+
+  /* Transitions */
+  --transition: 250ms ease;
+}
