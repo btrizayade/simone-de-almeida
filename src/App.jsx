@@ -3,8 +3,9 @@ import { Routes, Route } from "react-router";
 
 import Header from "./components/Header";
 import Hero from "./sections/Hero";
-import Publications from "./sections/Publications";
+import Projects from "./sections/Projects";
 import Media from "./sections/Media";
+import Publications from "./sections/Publications";
 
 function PlaceholderPage({ title }) {
   return (
@@ -40,7 +41,7 @@ function App() {
 
         <Route
           path="/projetos"
-          element={<PlaceholderPage title="Projetos" />}
+          element={<Projects />}
         />
 
         <Route
