@@ -16,7 +16,6 @@ function Header() {
     <header className="header">
       <NavLink to="/" className="brand">
         <span className="brand-name">{portfolio.name}</span>
-        <span className="brand-dot">.</span>
       </NavLink>
 
       <nav className="navigation" aria-label="Navegação principal">
