@@ -52,7 +52,7 @@
 ======================================== */
 
 .media-section {
-  margin-top: 48px;
+  margin-top: 20px;
 }
 
 .media-section h2 {
@@ -103,7 +103,7 @@
 
 .media-title {
   max-width: 760px;
-  margin-top: 12px;
+  margin-top: 20px;
 
   color: var(--color-text);
   font-family: var(--font-display);
