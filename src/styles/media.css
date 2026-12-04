@@ -1,0 +1,252 @@
+
+/* ========================================
+   MEDIA PAGE
+======================================== */
+
+.media-page {
+  width: min(
+    calc(100% - 2 * var(--page-padding)),
+    960px
+  );
+
+  margin: 0 auto;
+  padding: 55px 0 80px;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.media-header {
+  max-width: 760px;
+}
+
+.media-eyebrow {
+  margin-bottom: 18px;
+
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.media-header h1 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.media-intro {
+  max-width: 680px;
+  margin-top: 20px;
+
+  color: #6e6d66;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   MEDIA SECTION
+======================================== */
+
+.media-section {
+  margin-top: 48px;
+}
+
+.media-section h2 {
+  margin-bottom: 28px;
+
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 500;
+}
+
+/* ========================================
+   MEDIA LIST
+======================================== */
+
+.media-list {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+
+  padding: 0 0 0 26px;
+}
+
+.media-item {
+  padding-left: 8px;
+}
+
+.media-item::marker {
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.media-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+
+  color: #6e6d66;
+  font-size: 12px;
+}
+
+.media-publisher {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.media-title {
+  max-width: 760px;
+  margin-top: 12px;
+
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 500;
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
+}
+
+.media-description {
+  max-width: 700px;
+  margin-top: 12px;
+
+  color: #6e6d66;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.media-link {
+  display: inline-block;
+  margin-top: 15px;
+
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ========================================
+   RELATED MEDIA
+======================================== */
+
+.media-related {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--color-accent);
+}
+
+.media-related h4 {
+  margin-bottom: 12px;
+
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.media-related ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  list-style: none;
+}
+
+.media-related li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+}
+
+.media-format {
+  color: #6e6d66;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.media-related-link {
+  color: var(--color-accent);
+  font-size: 13px;
+  line-height: 1.7;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.media-footer {
+  margin-top: 52px;
+}
+
+.media-footer p {
+  color: #6e6d66;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   INTERACTION AND KEYBOARD FOCUS
+======================================== */
+
+.media-page a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.media-page a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 680px) {
+  .media-page {
+    padding: 38px 0 55px;
+  }
+
+  .media-section {
+    margin-top: 36px;
+  }
+
+  .media-list {
+    gap: 32px;
+    padding-left: 22px;
+  }
+
+  .media-item {
+    padding-left: 4px;
+  }
+
+  .media-related {
+    padding: 15px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .media-page * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
