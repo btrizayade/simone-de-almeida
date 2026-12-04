@@ -48,7 +48,6 @@ function PublicationItem({ publication }) {
             aria-label={`Acessar o artigo: ${publication.title}`}
           >
             Acessar publicação
-            <span aria-hidden="true"> ↗</span>
           </a>
         )}
       </article>

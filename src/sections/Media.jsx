@@ -29,7 +29,6 @@ function MediaCard({ item }) {
           href={item.url}
         >
           Ler reportagem no {item.publisherShort || item.publisher}
-          <span aria-hidden="true"> ↗</span>
         </a>
 
         {item.related && (
@@ -48,7 +47,6 @@ function MediaCard({ item }) {
                     className="media-related-link"
                   >
                     {resource.label}
-                    <span aria-hidden="true"> ↗</span>
                   </a>
                 </li>
               ))}
