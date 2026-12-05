@@ -1,6 +1,21 @@
-
 import { publicationSections } from "../data/publications";
+import { portfolio } from "../data/portfolio";
+import { curriculum } from "../data/curriculum";
+
 import "../styles/publications.css";
+
+function handleSectionNavigation(event, sectionId) {
+  event.preventDefault();
+
+  const section = document.getElementById(sectionId);
+
+  if (!section) {
+    return;
+  }
+
+  section.scrollIntoView({ block: "start" });
+  section.focus({ preventScroll: true });
+}
 
 function PublicationItem({ publication }) {
   return (
@@ -25,7 +40,10 @@ function PublicationItem({ publication }) {
         {publication.journal && (
           <div className="publication-reference">
             <p>{publication.journal}</p>
-            <p>{publication.details}</p>
+
+            {publication.details && (
+              <p>{publication.details}</p>
+            )}
           </div>
         )}
 
@@ -41,13 +59,23 @@ function PublicationItem({ publication }) {
           </p>
         )}
 
+        {publication.fullTextUrl && (
+          <a
+            className="publication-link"
+            href={publication.fullTextUrl}
+            aria-label={`Consultar texto completo: ${publication.title}`}
+          >
+            Consultar texto completo
+          </a>
+        )}
+
         {publication.url && (
           <a
             className="publication-link"
             href={publication.url}
-            aria-label={`Acessar o artigo: ${publication.title}`}
+            aria-label={`Acessar DOI da publicação: ${publication.title}`}
           >
-            Acessar publicação
+            Acessar DOI
           </a>
         )}
       </article>
@@ -57,7 +85,11 @@ function PublicationItem({ publication }) {
 
 function Publications() {
   return (
-    <main className="publications-page" id="main-content">
+    <main
+      className="publications-page"
+      id="main-content"
+      tabIndex={-1}
+    >
       <header className="publications-header">
         <p className="publications-eyebrow">
           PRODUÇÃO ACADÊMICA
@@ -66,7 +98,7 @@ function Publications() {
         <h1>Publicações</h1>
 
         <p className="publications-intro">
-          Produção científica e acadêmica de Simone de Almeida.
+          Produção científica e acadêmica de {portfolio.name}.
         </p>
       </header>
 
@@ -77,7 +109,12 @@ function Publications() {
         <ul>
           {publicationSections.map((section) => (
             <li key={section.id}>
-              <a href={`#${section.id}`}>
+              <a
+                href={`#${section.id}`}
+                onClick={(event) =>
+                  handleSectionNavigation(event, section.id)
+                }
+              >
                 {section.title}
               </a>
             </li>
@@ -91,6 +128,7 @@ function Publications() {
           id={section.id}
           className="publication-section"
           aria-labelledby={`${section.id}-heading`}
+          tabIndex={-1}
         >
           <h2
             id={`${section.id}-heading`}
@@ -113,11 +151,14 @@ function Publications() {
       <footer className="publications-footer">
         <p>
           Informações organizadas a partir do Currículo Lattes
-          de Simone de Almeida, atualizado em 07/08/2026.
+          de {portfolio.name}, atualizado em{" "}
+          <time dateTime={curriculum.lastUpdated.dateTime}>
+            {curriculum.lastUpdated.label}
+          </time>.
         </p>
 
-        <a href="https://lattes.cnpq.br/3505565550800728">
-          Consultar Currículo Lattes de Simone de Almeida
+        <a href={portfolio.lattesUrl}>
+          Consultar Currículo Lattes de {portfolio.name}
         </a>
       </footer>
     </main>
