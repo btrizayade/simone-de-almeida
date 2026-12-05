@@ -6,7 +6,7 @@
 .media-page {
   width: min(
     calc(100% - 2 * var(--page-padding)),
-    960px
+    var(--page-width, 60rem)
   );
 
   margin: 0 auto;
@@ -18,33 +18,34 @@
 ======================================== */
 
 .media-header {
-  max-width: 760px;
+  max-width: var(--reading-width, 47.5rem);
 }
 
 .media-eyebrow {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 
   color: var(--color-accent);
-  font-size: 11px;
+  font-size: var(--font-size-eyebrow, 0.75rem);
   font-weight: 700;
-  letter-spacing: 1.8px;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
 }
 
 .media-header h1 {
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(42px, 6vw, 68px);
+  font-size: var(--font-size-page-title, clamp(2.625rem, 6vw, 4.25rem));
   font-weight: 500;
-  line-height: 1.05;
+  line-height: var(--line-height-tight, 1.1);
 }
 
 .media-intro {
   max-width: 680px;
   margin-top: 20px;
 
-  color: #6e6d66;
-  font-size: 15px;
-  line-height: 1.8;
+  color: var(--color-muted);
+  font-size: var(--font-size-body, 1rem);
+  line-height: var(--line-height-body, 1.7);
 }
 
 /* ========================================
@@ -52,7 +53,7 @@
 ======================================== */
 
 .media-section {
-  margin-top: 20px;
+  margin-top: 42px;
 }
 
 .media-section h2 {
@@ -60,8 +61,12 @@
 
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: var(
+    --font-size-section-title,
+    clamp(1.75rem, 3.5vw, 2.25rem)
+  );
   font-weight: 500;
+  line-height: var(--line-height-heading, 1.2);
 }
 
 /* ========================================
@@ -73,6 +78,7 @@
   flex-direction: column;
   gap: 38px;
 
+  margin: 0;
   padding: 0 0 0 26px;
 }
 
@@ -82,18 +88,23 @@
 
 .media-item::marker {
   color: var(--color-accent);
-  font-size: 13px;
+  font-size: var(--font-size-small, 0.875rem);
   font-weight: 700;
 }
+
+/* ========================================
+   METADATA
+======================================== */
 
 .media-metadata {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: 8px 18px;
 
-  color: #6e6d66;
-  font-size: 12px;
+  color: var(--color-muted);
+  font-size: var(--font-size-small, 0.875rem);
+  line-height: 1.6;
 }
 
 .media-publisher {
@@ -101,34 +112,54 @@
   font-weight: 700;
 }
 
+.media-metadata time {
+  color: var(--color-muted);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* ========================================
+   MEDIA TITLE
+======================================== */
+
 .media-title {
   max-width: 760px;
-  margin-top: 20px;
+  margin-top: 16px;
 
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(23px, 3vw, 30px);
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.35;
 
   overflow-wrap: anywhere;
 }
+
+/* ========================================
+   DESCRIPTION
+======================================== */
 
 .media-description {
   max-width: 700px;
   margin-top: 12px;
 
-  color: #6e6d66;
-  font-size: 14px;
-  line-height: 1.8;
+  color: var(--color-muted);
+  font-size: var(--font-size-body, 1rem);
+  line-height: var(--line-height-body, 1.7);
+
+  overflow-wrap: anywhere;
 }
+
+/* ========================================
+   MAIN MEDIA LINK
+======================================== */
 
 .media-link {
   display: inline-block;
   margin-top: 15px;
 
   color: var(--color-accent);
-  font-size: 14px;
+  font-size: var(--font-size-small, 0.875rem);
   font-weight: 700;
   line-height: 1.7;
 
@@ -141,24 +172,30 @@
 ======================================== */
 
 .media-related {
+  max-width: 760px;
   margin-top: 24px;
   padding: 18px 20px;
+
   border-left: 3px solid var(--color-accent);
+  background-color: var(--color-surface);
 }
 
 .media-related h4 {
   margin-bottom: 12px;
 
   color: var(--color-text);
-  font-size: 12px;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  line-height: 1.5;
 }
 
 .media-related ul {
   display: flex;
   flex-direction: column;
   gap: 12px;
+
+  margin: 0;
+  padding: 0;
 
   list-style: none;
 }
@@ -171,18 +208,21 @@
 }
 
 .media-format {
-  color: #6e6d66;
-  font-size: 12px;
+  color: var(--color-muted);
+  font-size: var(--font-size-small, 0.875rem);
   font-weight: 700;
+  line-height: 1.6;
 }
 
 .media-related-link {
   color: var(--color-accent);
-  font-size: 13px;
+  font-size: var(--font-size-small, 0.875rem);
   line-height: 1.7;
 
   text-decoration: underline;
   text-underline-offset: 4px;
+
+  overflow-wrap: anywhere;
 }
 
 /* ========================================
@@ -191,26 +231,23 @@
 
 .media-footer {
   margin-top: 52px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--color-border);
 }
 
 .media-footer p {
-  color: #6e6d66;
-  font-size: 13px;
+  color: var(--color-muted);
+  font-size: var(--font-size-small, 0.875rem);
   line-height: 1.7;
 }
 
 /* ========================================
-   INTERACTION AND KEYBOARD FOCUS
+   LINK INTERACTION
 ======================================== */
 
 .media-page a:hover {
   text-decoration-thickness: 2px;
-}
-
-.media-page a:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 5px;
-  border-radius: 2px;
 }
 
 /* ========================================
@@ -226,6 +263,10 @@
     margin-top: 36px;
   }
 
+  .media-section h2 {
+    margin-bottom: 22px;
+  }
+
   .media-list {
     gap: 32px;
     padding-left: 22px;
@@ -235,18 +276,17 @@
     padding-left: 4px;
   }
 
+  .media-title {
+    font-size: clamp(1.375rem, 5.5vw, 1.625rem);
+  }
+
   .media-related {
     padding: 15px;
   }
-}
 
-/* ========================================
-   REDUCED MOTION
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .media-page * {
-    scroll-behavior: auto !important;
-    transition: none !important;
+  .media-related li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
   }
 }

@@ -1,4 +1,3 @@
-
 export const mediaItems = [
   {
     id: "click-sergipe-2022",
@@ -13,15 +12,17 @@ export const mediaItems = [
       "https://www.clicksergipe.com.br/cotidiano/6/72607/terapeuta-ocupacional-que-ressignificou-a-perda-da-visao-para-continuar-realizando-os-seus-sonhos-ajuda-pacientes-no-cer-iv.html",
     related: [
       {
-        id: "video-cer-iv",
+        id: "click-sergipe-2022-video-cer-iv",
         format: "Vídeo",
-        label: "Assistir ao vídeo relacionado à reportagem sobre a atuação no CER IV",
+        label:
+          "Assistir ao vídeo relacionado à reportagem sobre a atuação no CER IV",
         url: "https://www.youtube.com/watch?v=zd4ztsGklWU",
       },
       {
-        id: "audio-cer-iv",
+        id: "click-sergipe-2022-audio-cer-iv",
         format: "Áudio",
-        label: "Ouvir a reportagem no portal da Secretaria de Estado da Saúde",
+        label:
+          "Ouvir a reportagem no portal da Secretaria de Estado da Saúde",
         url:
           "https://www.saude.se.gov.br/audio/terapeuta-ocupacional-que-ressignificou-a-perda-da-visao-para-continuar-realizando-os-seus-sonhos-ajuda-pacientes-no-cer-iv/",
       },

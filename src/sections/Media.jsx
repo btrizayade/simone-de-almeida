@@ -1,4 +1,3 @@
-
 import { mediaItems } from "../data/media";
 import "../styles/media.css";
 
@@ -27,13 +26,19 @@ function MediaCard({ item }) {
         <a
           className="media-link"
           href={item.url}
+          aria-label={`Ler reportagem: ${item.title}`}
         >
           Ler reportagem no {item.publisherShort || item.publisher}
         </a>
 
-        {item.related && (
-          <div className="media-related">
-            <h4>Materiais relacionados</h4>
+        {item.related?.length > 0 && (
+          <section
+            className="media-related"
+            aria-labelledby={`${item.id}-related-heading`}
+          >
+            <h4 id={`${item.id}-related-heading`}>
+              Materiais relacionados
+            </h4>
 
             <ul>
               {item.related.map((resource) => (
@@ -51,7 +56,7 @@ function MediaCard({ item }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
         )}
       </article>
     </li>
@@ -60,7 +65,11 @@ function MediaCard({ item }) {
 
 function Media() {
   return (
-    <main className="media-page" id="main-content">
+    <main
+      className="media-page"
+      id="main-content"
+      tabIndex={-1}
+    >
       <header className="media-header">
         <p className="media-eyebrow">
           IMPRENSA E COMUNICAÇÃO
@@ -69,7 +78,7 @@ function Media() {
         <h1>Mídia</h1>
 
         <p className="media-intro">
-          Reportagens e conteúdos audiovisuais sobre
+          Reportagens sobre
           a trajetória acadêmica e profissional de Simone.
         </p>
       </header>
@@ -84,7 +93,10 @@ function Media() {
 
         <ol className="media-list">
           {mediaItems.map((item) => (
-            <MediaCard key={item.id} item={item} />
+            <MediaCard
+              key={item.id}
+              item={item}
+            />
           ))}
         </ol>
       </section>
