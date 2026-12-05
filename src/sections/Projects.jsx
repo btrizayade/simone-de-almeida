@@ -1,8 +1,22 @@
-
 import { projects } from "../data/projects";
+import { publicationSections } from "../data/publications";
+import { portfolio } from "../data/portfolio";
+
 import "../styles/projects.css";
 
+const publicationsById = new Map(
+  publicationSections
+    .flatMap((section) => section.publications)
+    .map((publication) => [publication.id, publication])
+);
+
 function ProjectCard({ project }) {
+  const publication = publicationsById.get(project.publicationId);
+
+  const relatedPresentations = (project.relatedPresentationIds ?? [])
+    .map((id) => publicationsById.get(id))
+    .filter(Boolean);
+
   return (
     <article className="project-item">
       <header className="project-heading">
@@ -10,9 +24,9 @@ function ProjectCard({ project }) {
           {project.institution}
         </p>
 
-        <h2 className="project-title">
+        <h3 className="project-title">
           {project.title}
-        </h2>
+        </h3>
 
         <p className="project-category">
           {project.category}
@@ -23,9 +37,9 @@ function ProjectCard({ project }) {
         className="project-block"
         aria-labelledby={`${project.id}-summary`}
       >
-        <h3 id={`${project.id}-summary`}>
+        <h4 id={`${project.id}-summary`}>
           Sobre o projeto
-        </h3>
+        </h4>
 
         <p>{project.summary}</p>
       </section>
@@ -34,9 +48,9 @@ function ProjectCard({ project }) {
         className="project-block"
         aria-labelledby={`${project.id}-objective`}
       >
-        <h3 id={`${project.id}-objective`}>
+        <h4 id={`${project.id}-objective`}>
           Objetivo
-        </h3>
+        </h4>
 
         <p>{project.objective}</p>
       </section>
@@ -45,13 +59,15 @@ function ProjectCard({ project }) {
         className="project-block"
         aria-labelledby={`${project.id}-development`}
       >
-        <h3 id={`${project.id}-development`}>
+        <h4 id={`${project.id}-development`}>
           Desenvolvimento
-        </h3>
+        </h4>
 
         <ul className="project-development-list">
-          {project.development.map((step, index) => (
-            <li key={index}>{step}</li>
+          {project.developmentSteps.map((step) => (
+            <li key={step.id}>
+              {step.description}
+            </li>
           ))}
         </ul>
 
@@ -64,99 +80,121 @@ function ProjectCard({ project }) {
         className="project-block"
         aria-labelledby={`${project.id}-outcomes`}
       >
-        <h3 id={`${project.id}-outcomes`}>
+        <h4 id={`${project.id}-outcomes`}>
           Resultados descritos no relato
-        </h3>
+        </h4>
 
         <p>{project.outcomes}</p>
       </section>
 
-      <section
-        className="project-block"
-        aria-labelledby={`${project.id}-team`}
-      >
-        <h3 id={`${project.id}-team`}>
-          Autoria
-        </h3>
+      {publication?.authors?.length > 0 && (
+        <section
+          className="project-block"
+          aria-labelledby={`${project.id}-team`}
+        >
+          <h4 id={`${project.id}-team`}>
+            Autoria
+          </h4>
 
-        <ul className="project-authors">
-          {project.authors.map((author) => (
-            <li key={author}>{author}</li>
-          ))}
-        </ul>
+          <ul className="project-authors">
+            {publication.authors.map((author) => (
+              <li key={author}>{author}</li>
+            ))}
+          </ul>
 
-        <p className="project-participation">
-          Simone de Almeida figura entre as quatro autoras
-          do trabalho, vinculado à Universidade Federal
-          de Sergipe.
-        </p>
-      </section>
+          {publication.authors.includes(portfolio.name) && (
+            <p className="project-participation">
+              {portfolio.name} integra a autoria da publicação
+              vinculada a este projeto.
+            </p>
+          )}
+        </section>
+      )}
 
-      <section
-        className="project-block"
-        aria-labelledby={`${project.id}-presentations`}
-      >
-        <h3 id={`${project.id}-presentations`}>
-          Apresentações de trabalho relacionadas
-        </h3>
+      {relatedPresentations.length > 0 && (
+        <section
+          className="project-block"
+          aria-labelledby={`${project.id}-presentations`}
+        >
+          <h4 id={`${project.id}-presentations`}>
+            Apresentações de trabalho relacionadas
+          </h4>
 
-        <ul className="project-presentations">
-          {project.relatedPresentations.map((presentation, index) => (
-            <li key={index}>
-              <p>{presentation.title}</p>
+          <ul className="project-presentations">
+            {relatedPresentations.map((presentation) => (
+              <li key={presentation.id}>
+                <p>{presentation.title}</p>
 
-              <p className="project-presentation-meta">
-                {presentation.year} · {presentation.type}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+                <p className="project-presentation-meta">
+                  <time dateTime={String(presentation.year)}>
+                    {presentation.year}
+                  </time>
+                  {" · "}
+                  {presentation.type}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
-      <section
-        className="project-publication"
-        aria-labelledby={`${project.id}-publication`}
-      >
-        <h3 id={`${project.id}-publication`}>
-          Publicação científica relacionada
-        </h3>
+      {publication && (
+        <section
+          className="project-publication"
+          aria-labelledby={`${project.id}-publication`}
+        >
+          <h4 id={`${project.id}-publication`}>
+            Publicação científica relacionada
+          </h4>
 
-        <p className="project-publication-title">
-          {project.publication.title}
-        </p>
+          <p className="project-publication-title">
+            {publication.title}
+          </p>
 
-        <p className="project-publication-reference">
-          {project.publication.journal},
-          {" "}v. {project.publication.volume},
-          {" "}n. {project.publication.issue},
-          {" "}p. {project.publication.pages},
-          {" "}{project.publication.year}.
-        </p>
+          <p className="project-publication-reference">
+            {publication.journal},
+            {" "}{publication.details},
+            {" "}{publication.year}.
+          </p>
 
-        <p className="project-doi">
-          DOI: {project.publication.doi}
-        </p>
+          {publication.doi && (
+            <p className="project-doi">
+              DOI: {publication.doi}
+            </p>
+          )}
 
-        <div className="project-links">
-          <a
-            href={project.publication.articleUrl}
-            aria-label={`Consultar o artigo completo: ${project.publication.title}`}
-          >
-            Consultar artigo completo
-          </a>
+          <div className="project-links">
+            {publication.fullTextUrl && (
+              <a
+                href={publication.fullTextUrl}
+                aria-label={`Consultar o artigo completo: ${publication.title}`}
+              >
+                Consultar artigo completo
+              </a>
+            )}
 
-          <a href={project.publication.url}>
-            Acessar DOI
-          </a>
-        </div>
-      </section>
+            {publication.url && (
+              <a
+                href={publication.url}
+                aria-label={`Acessar DOI da publicação: ${publication.title}`}
+              >
+                Acessar DOI
+              </a>
+            )}
+          </div>
+        </section>
+      )}
     </article>
   );
 }
 
 function Projects() {
   return (
-    <main className="projects-page" id="main-content">
+    <main
+      className="projects-page"
+      id="main-content"
+      tabIndex={-1}
+    >
       <header className="projects-header">
         <p className="projects-eyebrow">
           SELEÇÃO DE PROJETOS
@@ -193,8 +231,8 @@ function Projects() {
           científico e nos registros do Currículo Lattes.
         </p>
 
-        <a href="https://lattes.cnpq.br/3505565550800728">
-          Consultar Currículo Lattes de Simone de Almeida
+        <a href={portfolio.lattesUrl}>
+          Consultar Currículo Lattes de {portfolio.name}
         </a>
       </footer>
     </main>
