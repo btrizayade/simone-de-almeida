@@ -1,27 +1,74 @@
-:root {
-  /* Colors */
-  --color-background: #f9f7f3;
-  --color-surface: #FDFCF9;
-  --color-text: #292923;
-  --color-muted: #77766F;
-  --color-accent: #3c5d2c;
-  --color-border: #DCD7CB;
 
-  /* Typography */
+:root {
+  /* ========================================
+     COLORS
+  ======================================== */
+
+  --color-background: #f9f7f3;
+  --color-surface: #fdfcf9;
+
+  --color-text: #292923;
+  --color-muted: #6e6d66;
+
+  --color-accent: #3c5d2c;
+
+  --color-border: #dcd7cb;
+  --color-border-strong: #6e6d66;
+
+  --color-focus: #3c5d2c;
+  --color-on-accent: #fdfcf9;
+
+  /* ========================================
+     TYPOGRAPHY
+  ======================================== */
+
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "DM Sans", Arial, sans-serif;
 
-  /* Layout */
-  --container-width: 1200px;
+  --font-size-eyebrow: 0.75rem;
+  --font-size-label: 0.8125rem;
+  --font-size-small: 0.875rem;
+  --font-size-body: 1rem;
+
+  --font-size-page-title: clamp(2.625rem, 6vw, 4.25rem);
+  --font-size-section-title: clamp(1.75rem, 3.5vw, 2.25rem);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.1;
+  --line-height-heading: 1.2;
+  --line-height-body: 1.7;
+
+  /* ========================================
+     LAYOUT
+  ======================================== */
+
+  --container-width: 75rem;
+  --page-width: 60rem;
+  --reading-width: 47.5rem;
+
   --page-padding: 6%;
 
-  /* Spacing */
-  --space-xs: 8px;
+  /* ========================================
+     SPACING
+  ======================================== */
+
   --space-sm: 16px;
   --space-md: 24px;
-  --space-lg: 48px;
-  --space-xl: 80px;
 
-  /* Transitions */
+  /* ========================================
+     ACCESSIBILITY
+  ======================================== */
+
+  --focus-width: 3px;
+  --focus-offset: 4px;
+
+  /* ========================================
+     MOTION
+  ======================================== */
+
   --transition: 250ms ease;
 }
